@@ -1,0 +1,56 @@
+
+# ollama-ether0
+
+Run ollama serving Futurehouses ether0 model while accessing it with your
+browser over a nice web interface.
+
+## Introduction
+
+The original model is about 94 GB big - far too much to run it on a consumer market hardware. Even with
+professional CUDA devices you'll need more than one card AND a strong server hardware to get this model lifted.
+
+But tensorblock did the job to [requantisize](https://huggingface.co/tensorblock/futurehouse_ether0-GGUF) (or downsize) the model
+and to reformat it into the GGUF file format, making it easier to load with tools like ollama. The broke it
+down to 2bit and 3bit models which are between 9 and 11 GB in size, fitting the model into the VRAM
+of quite a range of affordable GPU. Of course the requantisized models do have a heavy quality loss,
+but they give the possibility to get a glimpse into the capabilities of ether0.
+
+For more information about the ether0 model, visit
+[Futurehouses webpage](https://www.futurehouse.org/research-announcements/ether0-a-scientific-reasoning-model-for-chemistry).
+
+## What you need
+* A quad-core CPU, at least 16 GB of RAM and 50 GB free disk space.
+* A modern Linux system with Nvidias drivers and CUDA installed.
+* Docker installed and up and running. Optionally you've got docker-compose installed.
+
+## Start the services
+
+Start the ollama container, serving the ether0 model:
+
+```
+docker run -d -it --rm --gpus all --name ether0_ollama -p 11434:11434   katalytic/ollama-ether0:Q3_K_M
+```
+
+Start web user interface
+```
+docker run -d --rm -p 8080:8080 --name webui-ollama --add-host=host.docker.internal:host-gateway ghcr.io/open-webui/open-webui:latest
+```
+
+## Example tasks for ether0
+* Propose a modification of benzoic acid to decrease its pKa by one unit.
+
+
+## Test system
+
+This docker setup was successfully tested in the following environment:
+* CPU: Intel(R) Core(TM) i5-4570 CPU @ 3.20GHz (4 cores)
+* RAM: 24 GB DDR3
+* GPU: NVIDIA GeForce RTX 3060
+* OS: Linux 24.04
+* CUDA: CUDA Version: 13.0
+
+
+## Links
+* [Futurehouses webpage](https://www.futurehouse.org/research-announcements/ether0-a-scientific-reasoning-model-for-chemistry). 
+* [ether0 model at huggingface](https://huggingface.co/futurehouse/ether0)
+
