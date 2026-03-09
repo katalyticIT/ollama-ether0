@@ -23,6 +23,12 @@ For more information about the ether0 model, visit
 * A modern Linux system with Nvidias drivers and CUDA installed.
 * Docker installed and up and running. Optionally you've got docker-compose installed.
 
+## The components
+
+* [Ollama server](https://ollama.com): a system for running large language models (LLM) locally on consumer hardware. The project's tagline is "Get up and running with large language models."
+* [ether0 model](https://github.com/Future-House/ether0): a scientific reasoning model, dataset, and reward functions for chemistry.
+* [openwebui](https://docs.openwebui.com): an extensible, feature-rich, and user-friendly self-hosted AI platform designed to operate entirely offline.
+
 ## Start the services
 
 Start the ollama container, serving the ether0 model:
@@ -53,4 +59,4 @@ This docker setup was successfully tested in the following environment:
 ## Links
 * [Futurehouses webpage](https://www.futurehouse.org/research-announcements/ether0-a-scientific-reasoning-model-for-chemistry). 
 * [ether0 model at huggingface](https://huggingface.co/futurehouse/ether0)
-
+* [ether0 github repo](https://github.com/Future-House/ether0)
