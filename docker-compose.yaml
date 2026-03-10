@@ -1,0 +1,60 @@
+#
+# docker-compose.yaml for running ollama with ether0 for
+# demonstration purposes locally.
+#
+# The web interface needs a minute to become ready. Once up and
+# running, open http://yourmachine:8080/ and choose any user,
+# email and password you like to open the main page.
+#
+# ** Notice: ** In order to run the ether0 model, you'll need 
+# one gpu with at least 12 GB VRAM or two with 8 GB VRAM each.
+#
+
+version: '3.9'
+services:
+  #-- container 1: the ollama model server ----
+  ollama:
+    container_name: ollama
+    image: katalytic/ollama-ether0:Q3_K_M   # ollama image with ether0 3bit quantisation loaded
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+              #- if necessary or for tests, limit number of gpu 
+              #- assigned (count) or specify dedicated gpu(s) (device_ids)
+              device_ids: ["0"]       # this gpu needs at least 12 GB VRAM
+              #count: 1
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama           # persistent storage
+    restart: unless-stopped
+    networks:
+      - ollama_network                      # shared network
+
+  #-- container 2: the web interface
+  open-webui:
+    container_name: webui
+    image: ghcr.io/open-webui/open-webui:main
+    ports:
+      - "8080:8080"
+    volumes:
+      - webui_data:/app/backend/data         # persistent storage
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434  # URL where to reach the ollama server
+    depends_on:
+    - ollama
+    restart: unless-stopped
+    networks:
+      - ollama_network                      # shared network
+
+#-- persistent storage
+volumes:
+  ollama_data:
+  webui_data:
+
+#-- shared network
+networks:
+  ollama_network:
