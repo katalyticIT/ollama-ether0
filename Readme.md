@@ -21,6 +21,8 @@ down to 2bit and 3bit models which are between 9 and 11 GB in size, fitting the 
 of quite a range of affordable GPU. Of course the requantisized models do have a heavy quality loss,
 but they give the possibility to get a glimpse into the capabilities of ether0.
 
+![Example screenshot of a conversation with ether0](img/ether0-q3_k_m-screenshot.png "Example Screenshot")
+
 ## The components
 
 * [ether0 model](https://github.com/Future-House/ether0): a scientific reasoning model, dataset, and reward functions for chemistry.
